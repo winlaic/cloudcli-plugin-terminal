@@ -93,6 +93,17 @@ npm run build      # production bundles into dist/
 | `test/` | `node --test` suites |
 | `dist/` | Build output (generated) |
 
+## Text rendering
+
+Latin monospace fonts (including SF Mono, Menlo and Monaco on macOS) precede CJK fallback faces.
+The persisted 1.1.0 default stack is migrated automatically; customized font families are retained.
+The font ordering and default migration follow [upstream PR #26](https://github.com/cloudcli-ai/cloudcli-plugin-terminal/pull/26).
+
+The Auto theme follows CloudCLI's light/dark mode. xterm's native minimum contrast ratio of 4.5
+also keeps text readable when a shell combines its default foreground with an ANSI or RGB
+background, as segmented prompts do. Background colors and palettes stay under the terminal's
+normal theme/ANSI handling; xterm preserves Powerline, box and block glyph colors.
+
 ## Host transport
 
 On hosts that expose `api.websocketUrl()`, the terminal calls it for every connection and reconnect.

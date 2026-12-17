@@ -143,6 +143,9 @@ export class TerminalSession {
       tabStopWidth: 8,
       macOptionIsMeta: true,
       macOptionClickForcesSelection: true,
+      // Prompt segments can combine the default foreground with any ANSI/RGB background.
+      // Let xterm adjust each text cell instead of rewriting shell colors or theme palettes.
+      minimumContrastRatio: 4.5,
       screenReaderMode: options.prefs.screenReaderMode,
       // No `convertEol`: the PTY's line discipline already applies ONLCR, and
       // forcing it a second time corrupts full-screen apps (vim, htop, less)

@@ -6,7 +6,15 @@ const PREFS_KEY = 'web-terminal-prefs';
 /** Pre-1.1 escape hatch; folded into the GPU acceleration checkbox. */
 const LEGACY_WEBGL_KEY = 'web-terminal-disable-webgl';
 
+/** Latin monospace faces must win before proportional CJK system fonts on macOS. */
 export const DEFAULT_FONT_FAMILY =
+  'ui-monospace, "SF Mono", Menlo, Monaco, "Cascadia Mono", Consolas, '
+  + '"DejaVu Sans Mono", "Liberation Mono", "Noto Sans Mono", "Courier New", '
+  + '"Noto Sans Mono CJK SC", "Noto Sans Mono CJK JP", "Noto Sans CJK SC", "Noto Sans CJK JP", '
+  + '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "MS Gothic", Meiryo, "Noto Color Emoji", monospace';
+
+/** Version 1.1.0 persisted factory defaults along with user preferences. */
+const LEGACY_DEFAULT_FONT_FAMILY =
   '"Cascadia Mono", Consolas, "DejaVu Sans Mono", "Liberation Mono", "Noto Sans Mono", '
   + '"Noto Sans Mono CJK JP", "Noto Sans CJK JP", "Microsoft YaHei", "MS Gothic", Meiryo, '
   + '"PingFang SC", "Hiragino Sans GB", "Noto Color Emoji", Menlo, Monaco, "Courier New", monospace';
@@ -64,7 +72,8 @@ export function loadPrefs(): Prefs {
     theme,
     fontSize,
     fontFamily: typeof stored.fontFamily === 'string' && stored.fontFamily
-      ? stored.fontFamily
+      // Upgrade the old factory default while preserving explicitly customized stacks.
+      ? (stored.fontFamily === LEGACY_DEFAULT_FONT_FAMILY ? DEFAULT_PREFS.fontFamily : stored.fontFamily)
       : DEFAULT_PREFS.fontFamily,
     cursorStyle,
     copyOnSelect: stored.copyOnSelect === true,
