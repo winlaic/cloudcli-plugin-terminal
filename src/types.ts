@@ -35,6 +35,9 @@ export interface PluginAPI {
    * @returns Parsed JSON response from the server
    */
   rpc(method: string, path: string, body?: unknown): Promise<unknown>;
+
+  /** Public WebSocket proxy URL, resolved by the host with its deployment prefix and current auth. */
+  websocketUrl?(): string;
 }
 
 /** Shape a plugin entry module must satisfy. */

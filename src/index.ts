@@ -402,6 +402,7 @@ export async function mount(container: HTMLElement, api: PluginAPI): Promise<voi
       resumeSessionId: options.resumeSessionId ?? null,
       label: options.label,
       hostTheme,
+      websocketUrl: api.websocketUrl?.bind(api),
       onChange: handleSessionChange,
       onBell: (bellSession) => {
         if (bellSession.id === state.activeId) return;

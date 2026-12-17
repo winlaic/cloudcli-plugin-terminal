@@ -93,6 +93,12 @@ npm run build      # production bundles into dist/
 | `test/` | `node --test` suites |
 | `dist/` | Build output (generated) |
 
+## Host transport
+
+On hosts that expose `api.websocketUrl()`, the terminal calls it for every connection and reconnect.
+The host resolves its deployment prefix, WebSocket scheme and current authentication token. Older
+hosts retain the previous root-path connection fallback.
+
 ## Protocol
 
 The browser and the plugin server keep control traffic and terminal output on separate WebSocket

@@ -38,6 +38,8 @@ export interface SessionOptions {
   resumeSessionId?: string | null;
   label?: string;
   hostTheme: 'dark' | 'light';
+  /** Resolve at each connection so deployment paths and rotated credentials stay current. */
+  websocketUrl?: () => string;
   onChange: (session: TerminalSession) => void;
   onBell?: (session: TerminalSession) => void;
 }
@@ -85,6 +87,7 @@ export class TerminalSession {
   private readonly prefs: Prefs;
   private readonly onChange: (session: TerminalSession) => void;
   private readonly onBell?: (session: TerminalSession) => void;
+  private readonly websocketUrl: () => string;
   private readonly disposables: Array<{ dispose(): void }> = [];
   private readonly resizeObserver: ResizeObserver;
 
@@ -119,6 +122,7 @@ export class TerminalSession {
     this.label = options.label || `shell ${options.index}`;
     this.onChange = options.onChange;
     this.onBell = options.onBell;
+    this.websocketUrl = options.websocketUrl ?? buildWsUrl;
     this.pendingResume = options.resumeSessionId ?? null;
 
     this.el = document.createElement('div');
@@ -202,7 +206,7 @@ export class TerminalSession {
 
     let ws: WebSocket;
     try {
-      ws = new WebSocket(buildWsUrl());
+      ws = new WebSocket(this.websocketUrl());
     } catch (err) {
       this.scheduleReconnect((err as Error).message);
       return;
